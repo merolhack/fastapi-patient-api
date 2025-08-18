@@ -34,6 +34,21 @@ paths:
                 type: array
                 items:
                   $ref: '#/components/schemas/Patient'
+  /patients/{patient_id}:
+    delete:
+      summary: Delete a patient by ID
+      parameters:
+        - in: path
+          name: patient_id
+          required: true
+          schema:
+            type: string
+          description: ID of the patient to delete
+      responses:
+        '204':
+          description: Patient deleted successfully
+        '404':
+          description: Patient not found
 components:
   schemas:
     PatientInput:

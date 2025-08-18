@@ -1,5 +1,5 @@
 # app/routers/patients.py
-from fastapi import APIRouter
+from fastapi import APIRouter, HTTPException, status
 from app.models import Patient
 from app.database import SessionLocal
 import uuid
@@ -49,3 +49,16 @@ async def query_patients():
     """
     # Obtener todos los registros de la tabla patients
     return db.query(Patient).all()
+
+@router.delete("/{patient_id}", status_code=204)
+async def delete_patient(patient_id: str):
+    """Eliminar un paciente por su ID"""
+    patient = db.query(Patient).filter(Patient.id == patient_id).first()
+    if not patient:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="Paciente no encontrado"
+        )
+    db.delete(patient)
+    db.commit()
+    return
