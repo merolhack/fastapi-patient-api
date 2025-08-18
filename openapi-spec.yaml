@@ -1,0 +1,63 @@
+openapi: 3.0.0
+info:
+  title: Patient Management API
+  version: 1.0.0
+  description: API to register and query patients with medical symptoms
+servers:
+  - url: http://localhost:8000
+    description: Development server
+paths:
+  /patients:
+    post:
+      summary: Register a new patient
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatientInput'
+      responses:
+        '201':
+          description: Patient registered successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Patient'
+    get:
+      summary: Query all registered patients
+      responses:
+        '200':
+          description: List of patients
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Patient'
+components:
+  schemas:
+    PatientInput:
+      type: object
+      required:
+        - name
+        - age
+        - symptoms
+      properties:
+        name:
+          type: string
+          example: "John Doe"
+        age:
+          type: integer
+          example: 35
+        symptoms:
+          type: string
+          example: "Fever, headache"
+    Patient:
+      allOf:
+        - $ref: '#/components/schemas/PatientInput'
+        - type: object
+          properties:
+            id:
+              type: string
+              format: uuid
+              example: "123e4567-e89b-12d3-a456-426614174000"
