@@ -7,8 +7,9 @@ Este proyecto implementa una API REST para gestionar información de pacientes m
 graph LR
     A[Cliente/App] -->|POST /patients| B[API FastAPI]
     A -->|GET /patients| B
-    B --> C[(SQLite Database)]
-    D[Render] -->|Hosting| B
+    A -->|DELETE /patients| B
+    C --> D[(SQLite Database)]
+    E[Render] -->|Hosting| B
     E[GitHub] -->|CI/CD| D
 ```
 
@@ -21,7 +22,11 @@ graph LR
    - Lista todos los pacientes registrados
    - Devuelve información completa incluyendo ID generado
 
-3. **Documentación automática**:
+3. **Eliminación de pacientes**:
+   - Borra un paciente por su ID único
+   - Retorna código 204 cuando es exitoso
+
+4. **Documentación automática**:
    - Interfaz Swagger UI en `/docs`
    - Especificación OpenAPI en `/redoc`
 
@@ -130,6 +135,13 @@ Respuesta esperada:
   }
 ]
 ```
+
+### Eliminar un paciente existente
+```bash
+curl -X DELETE "http://localhost:8000/patients/550e8400-e29b-41d4-a716-446655440000"
+```
+
+* Respuesta esperada: Código de estado 204 (Sin contenido)
 
 ## Despliegue en Render (Hosting Gratuito)
 
