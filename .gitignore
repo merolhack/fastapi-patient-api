@@ -281,3 +281,7 @@ $RECYCLE.BIN/
 venv/
 .venv/
 env/
+
+# Local SQLite database (contains local/test patient records)
+patients.db
+*.db
